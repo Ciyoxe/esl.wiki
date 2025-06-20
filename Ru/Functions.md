@@ -23,7 +23,7 @@ let add = (a, b) -> a + b;
 
 ```
 let Vec = struct[T: type] { x: T, y: T };
-let Vec.max = (v: this) -> if v.x > v.y { v.x } or { v.y }
+let Vec.max = (v: this) -> if (v.x > v.y) { v.x } or { v.y }
 ```
 
 Аргумент с типом `this` должен быть первым агрументом.
@@ -31,13 +31,14 @@ let Vec.max = (v: this) -> if v.x > v.y { v.x } or { v.y }
 
 
 ```
-let Vec.some = (a: Vec, v: this) -> { if this.T == f32 { ... } or { ... } }
+let Vec.some = (v: this) -> { if (this.T == f32) { ... } or { ... } }
 ```
 
 Если агрумент отсутствует, то функция становится статической по отношению к типу.
 
 ```
 let Vec.fn = () -> { ... }
-...
 Vec.fn();
 ```
+
+## Замыкания
