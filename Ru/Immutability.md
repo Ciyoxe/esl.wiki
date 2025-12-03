@@ -81,10 +81,10 @@ let Container = struct[T: type] {
     value: T
 };
 
-var c1: Container[i32] = ...;      // c3.value имеет тип i32 (изменяемый)
+var c1: Container[i32] = ...;      // c1.value имеет тип mut i32 (изменяемый)
 c1.value = 42;  // Ok
 
-var c2: Container[imm i32] = ...;      // c4.value имеет тип imm i32
+var c2: Container[imm i32] = ...;      // c2.value имеет тип imm i32
 c2.value = 42;  // Ошибка
 
 let c3: Container[mut i32] // Ошибка: mut-тип не может быть полем структуры, т.к. это нарушает глубокую иммутабельность.
