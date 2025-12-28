@@ -58,5 +58,6 @@ let result = try some_throwing_function() else 0;
 // можно использовать аналог unwrap в Rust
 let result = try some_throwing_function() else panic();
 // или полностью игнорировать ошибку, если мы уверены в её отсутствии
+// UB при ошибке!
 let result = try some_throwing_function() else unreachable;
 ```
