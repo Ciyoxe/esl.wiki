@@ -49,15 +49,15 @@ let test = () -> {
 }
 ```
 
-### Try-else
+### Try-or
 
-Конструкция `try-else` позволяет игнорировать ошибку и установить значение по умолчанию:
+Конструкция `try-or` позволяет игнорировать ошибку и установить значение по умолчанию:
 
 ```
-let result = try some_throwing_function() else 0;
+let result = try some_throwing_function() or 0;
 // можно использовать аналог unwrap в Rust
-let result = try some_throwing_function() else panic();
+let result = try some_throwing_function() or panic();
 // или полностью игнорировать ошибку, если мы уверены в её отсутствии
 // UB при ошибке!
-let result = try some_throwing_function() else unreachable;
+let result = try some_throwing_function() or unreachable;
 ```
