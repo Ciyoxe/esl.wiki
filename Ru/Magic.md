@@ -1,6 +1,6 @@
 # 'Магические' методы
 
-Некоторые методы у объектов имеют особый смыс1л и используются компилятором для предоставления разного рода синтаксического сахара.
+Некоторые методы у объектов имеют особый смысл и используются компилятором для предоставления разного рода синтаксического сахара.
 
 ## Перемещение и копирование
 
@@ -14,7 +14,7 @@ let y = x;
 fn(x); // Ошибка, x был перемещён
 ```
 
-Для копируемых же типов присваивание использует метод `copy(Ref<this>) -> this`
+Для копируемых же типов присваивание использует метод `copy(Ref[this]) -> this`
 
 ```
 let x = SomeCopyableStruct{};
@@ -31,12 +31,12 @@ fn(y); // Ok
 
 Операции так же могут быть определены:
 
-- `add(Ref<this>, any) -> void` - `a += b` <=> `a.add(b)`
-- `sub(Ref<this>, any) -> void` - `a -= b` <=> `a.sub(b)`
-- `mul(Ref<this>, any) -> void` - `a *= b` <=> `a.mul(b)`
-- `div(Ref<this>, any) -> void` - `a /= b` <=> `a.div(b)`
-- `mod(Ref<this>, any) -> void` - `a %= b` <=> `a.mod(b)`
-- `equal(Ref<this>, any) -> bool` - `a == b` <=> `a.equal(b)`
+- `add(Ref[this], any) -> void` - `a += b` <=> `a.add(b)`
+- `sub(Ref[this], any) -> void` - `a -= b` <=> `a.sub(b)`
+- `mul(Ref[this], any) -> void` - `a *= b` <=> `a.mul(b)`
+- `div(Ref[this], any) -> void` - `a /= b` <=> `a.div(b)`
+- `mod(Ref[this], any) -> void` - `a %= b` <=> `a.mod(b)`
+- `equal(Ref[this], any) -> bool` - `a == b` <=> `a.equal(b)`
 
 Арифметические выражения получаются сочетанием `copy()` и функций операций.
 Например, `a = b + (c * d * e)` эквивалентно `a = b.copy().add(c.copy().mul(d).mul(e))`.
